@@ -1,0 +1,344 @@
+#!/usr/bin/env bun
+// @bun
+var __create = Object.create;
+var __getProtoOf = Object.getPrototypeOf;
+var __defProp = Object.defineProperty;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __toESM = (mod, isNodeMode, target) => {
+  target = mod != null ? __create(__getProtoOf(mod)) : {};
+  const to = isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+  for (let key of __getOwnPropNames(mod))
+    if (!__hasOwnProp.call(to, key))
+      __defProp(to, key, {
+        get: () => mod[key],
+        enumerable: true
+      });
+  return to;
+};
+var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+// node_modules/ansi-colors/symbols.js
+var require_symbols = __commonJS((exports, module) => {
+  var isHyper = typeof process !== "undefined" && process.env.TERM_PROGRAM === "Hyper";
+  var isWindows = typeof process !== "undefined" && process.platform === "win32";
+  var isLinux = typeof process !== "undefined" && process.platform === "linux";
+  var common = {
+    ballotDisabled: "\u2612",
+    ballotOff: "\u2610",
+    ballotOn: "\u2611",
+    bullet: "\u2022",
+    bulletWhite: "\u25E6",
+    fullBlock: "\u2588",
+    heart: "\u2764",
+    identicalTo: "\u2261",
+    line: "\u2500",
+    mark: "\u203B",
+    middot: "\xB7",
+    minus: "\uFF0D",
+    multiplication: "\xD7",
+    obelus: "\xF7",
+    pencilDownRight: "\u270E",
+    pencilRight: "\u270F",
+    pencilUpRight: "\u2710",
+    percent: "%",
+    pilcrow2: "\u2761",
+    pilcrow: "\xB6",
+    plusMinus: "\xB1",
+    question: "?",
+    section: "\xA7",
+    starsOff: "\u2606",
+    starsOn: "\u2605",
+    upDownArrow: "\u2195"
+  };
+  var windows = Object.assign({}, common, {
+    check: "\u221A",
+    cross: "\xD7",
+    ellipsisLarge: "...",
+    ellipsis: "...",
+    info: "i",
+    questionSmall: "?",
+    pointer: ">",
+    pointerSmall: "\xBB",
+    radioOff: "( )",
+    radioOn: "(*)",
+    warning: "\u203C"
+  });
+  var other = Object.assign({}, common, {
+    ballotCross: "\u2718",
+    check: "\u2714",
+    cross: "\u2716",
+    ellipsisLarge: "\u22EF",
+    ellipsis: "\u2026",
+    info: "\u2139",
+    questionFull: "\uFF1F",
+    questionSmall: "\uFE56",
+    pointer: isLinux ? "\u25B8" : "\u276F",
+    pointerSmall: isLinux ? "\u2023" : "\u203A",
+    radioOff: "\u25EF",
+    radioOn: "\u25C9",
+    warning: "\u26A0"
+  });
+  module.exports = isWindows && !isHyper ? windows : other;
+  Reflect.defineProperty(module.exports, "common", { enumerable: false, value: common });
+  Reflect.defineProperty(module.exports, "windows", { enumerable: false, value: windows });
+  Reflect.defineProperty(module.exports, "other", { enumerable: false, value: other });
+});
+
+// node_modules/ansi-colors/index.js
+var require_ansi_colors = __commonJS((exports, module) => {
+  var isObject = (val) => val !== null && typeof val === "object" && !Array.isArray(val);
+  var ANSI_REGEX = /[\u001b\u009b][[\]#;?()]*(?:(?:(?:[^\W_]*;?[^\W_]*)\u0007)|(?:(?:[0-9]{1,4}(;[0-9]{0,4})*)?[~0-9=<>cf-nqrtyA-PRZ]))/g;
+  var hasColor = () => {
+    if (typeof process !== "undefined") {
+      return process.env.FORCE_COLOR !== "0";
+    }
+    return false;
+  };
+  var create = () => {
+    const colors = {
+      enabled: hasColor(),
+      visible: true,
+      styles: {},
+      keys: {}
+    };
+    const ansi = (style2) => {
+      let open = style2.open = `\x1B[${style2.codes[0]}m`;
+      let close = style2.close = `\x1B[${style2.codes[1]}m`;
+      let regex = style2.regex = new RegExp(`\\u001b\\[${style2.codes[1]}m`, "g");
+      style2.wrap = (input, newline) => {
+        if (input.includes(close))
+          input = input.replace(regex, close + open);
+        let output = open + input + close;
+        return newline ? output.replace(/\r*\n/g, `${close}$&${open}`) : output;
+      };
+      return style2;
+    };
+    const wrap = (style2, input, newline) => {
+      return typeof style2 === "function" ? style2(input) : style2.wrap(input, newline);
+    };
+    const style = (input, stack) => {
+      if (input === "" || input == null)
+        return "";
+      if (colors.enabled === false)
+        return input;
+      if (colors.visible === false)
+        return "";
+      let str = "" + input;
+      let nl = str.includes(`
+`);
+      let n = stack.length;
+      if (n > 0 && stack.includes("unstyle")) {
+        stack = [...new Set(["unstyle", ...stack])].reverse();
+      }
+      while (n-- > 0)
+        str = wrap(colors.styles[stack[n]], str, nl);
+      return str;
+    };
+    const define = (name, codes, type) => {
+      colors.styles[name] = ansi({ name, codes });
+      let keys = colors.keys[type] || (colors.keys[type] = []);
+      keys.push(name);
+      Reflect.defineProperty(colors, name, {
+        configurable: true,
+        enumerable: true,
+        set(value) {
+          colors.alias(name, value);
+        },
+        get() {
+          let color = (input) => style(input, color.stack);
+          Reflect.setPrototypeOf(color, colors);
+          color.stack = this.stack ? this.stack.concat(name) : [name];
+          return color;
+        }
+      });
+    };
+    define("reset", [0, 0], "modifier");
+    define("bold", [1, 22], "modifier");
+    define("dim", [2, 22], "modifier");
+    define("italic", [3, 23], "modifier");
+    define("underline", [4, 24], "modifier");
+    define("inverse", [7, 27], "modifier");
+    define("hidden", [8, 28], "modifier");
+    define("strikethrough", [9, 29], "modifier");
+    define("black", [30, 39], "color");
+    define("red", [31, 39], "color");
+    define("green", [32, 39], "color");
+    define("yellow", [33, 39], "color");
+    define("blue", [34, 39], "color");
+    define("magenta", [35, 39], "color");
+    define("cyan", [36, 39], "color");
+    define("white", [37, 39], "color");
+    define("gray", [90, 39], "color");
+    define("grey", [90, 39], "color");
+    define("bgBlack", [40, 49], "bg");
+    define("bgRed", [41, 49], "bg");
+    define("bgGreen", [42, 49], "bg");
+    define("bgYellow", [43, 49], "bg");
+    define("bgBlue", [44, 49], "bg");
+    define("bgMagenta", [45, 49], "bg");
+    define("bgCyan", [46, 49], "bg");
+    define("bgWhite", [47, 49], "bg");
+    define("blackBright", [90, 39], "bright");
+    define("redBright", [91, 39], "bright");
+    define("greenBright", [92, 39], "bright");
+    define("yellowBright", [93, 39], "bright");
+    define("blueBright", [94, 39], "bright");
+    define("magentaBright", [95, 39], "bright");
+    define("cyanBright", [96, 39], "bright");
+    define("whiteBright", [97, 39], "bright");
+    define("bgBlackBright", [100, 49], "bgBright");
+    define("bgRedBright", [101, 49], "bgBright");
+    define("bgGreenBright", [102, 49], "bgBright");
+    define("bgYellowBright", [103, 49], "bgBright");
+    define("bgBlueBright", [104, 49], "bgBright");
+    define("bgMagentaBright", [105, 49], "bgBright");
+    define("bgCyanBright", [106, 49], "bgBright");
+    define("bgWhiteBright", [107, 49], "bgBright");
+    colors.ansiRegex = ANSI_REGEX;
+    colors.hasColor = colors.hasAnsi = (str) => {
+      colors.ansiRegex.lastIndex = 0;
+      return typeof str === "string" && str !== "" && colors.ansiRegex.test(str);
+    };
+    colors.alias = (name, color) => {
+      let fn = typeof color === "string" ? colors[color] : color;
+      if (typeof fn !== "function") {
+        throw new TypeError("Expected alias to be the name of an existing color (string) or a function");
+      }
+      if (!fn.stack) {
+        Reflect.defineProperty(fn, "name", { value: name });
+        colors.styles[name] = fn;
+        fn.stack = [name];
+      }
+      Reflect.defineProperty(colors, name, {
+        configurable: true,
+        enumerable: true,
+        set(value) {
+          colors.alias(name, value);
+        },
+        get() {
+          let color2 = (input) => style(input, color2.stack);
+          Reflect.setPrototypeOf(color2, colors);
+          color2.stack = this.stack ? this.stack.concat(fn.stack) : fn.stack;
+          return color2;
+        }
+      });
+    };
+    colors.theme = (custom) => {
+      if (!isObject(custom))
+        throw new TypeError("Expected theme to be an object");
+      for (let name of Object.keys(custom)) {
+        colors.alias(name, custom[name]);
+      }
+      return colors;
+    };
+    colors.alias("unstyle", (str) => {
+      if (typeof str === "string" && str !== "") {
+        colors.ansiRegex.lastIndex = 0;
+        return str.replace(colors.ansiRegex, "");
+      }
+      return "";
+    });
+    colors.alias("noop", (str) => str);
+    colors.none = colors.clear = colors.noop;
+    colors.stripColor = colors.unstyle;
+    colors.symbols = require_symbols();
+    colors.define = define;
+    return colors;
+  };
+  module.exports = create();
+  module.exports.create = create;
+});
+
+// src/cli.ts
+var import_ansi_colors = __toESM(require_ansi_colors(), 1);
+import { spawn } from "child_process";
+import { resolve } from "path";
+var __dirname = "/Users/johnnycrupi/Documents/devel/KickAnalytics/bleak-bluetooth/coolledx-driver/coolledx-driver/src";
+var COMMANDS = {
+  text: {
+    script: "display_text.py",
+    description: "Display text on the CoolLEDX device"
+  },
+  scan: {
+    script: "utils/scan.py",
+    description: "Scan for nearby CoolLEDX devices"
+  },
+  info: {
+    script: "utils/device_info.py",
+    description: "Get information about connected device"
+  },
+  connect: {
+    script: "utils/connect.py",
+    description: "Connect to a CoolLEDX device"
+  },
+  analyze: {
+    script: "utils/bt_analyzer.py",
+    description: "Analyze Bluetooth traffic"
+  },
+  generate: {
+    script: "utils/generate_testdata.py",
+    description: "Generate test data for development"
+  }
+};
+function printHelp() {
+  console.log(import_ansi_colors.default.bold.cyan(`
+CoolLEDX Command Line Interface
+`));
+  console.log(import_ansi_colors.default.bold("Usage:"));
+  console.log(`  coolledx-cli <command> [options]
+`);
+  console.log(import_ansi_colors.default.bold("Commands:"));
+  Object.entries(COMMANDS).forEach(([cmd, config]) => {
+    console.log(`  ${import_ansi_colors.default.green(cmd.padEnd(12))} ${config.description}`);
+  });
+  console.log(`
+Examples:`);
+  console.log('  coolledx-cli text "Hello World" --color red');
+  console.log("  coolledx-cli scan");
+  console.log("  coolledx-cli info --address AA:BB:CC:DD:EE:FF");
+  console.log(`  coolledx-cli text "Scroll" --pattern left --speed 128
+`);
+  console.log(`Use '${import_ansi_colors.default.cyan("coolledx-cli <command> --help")}' for command-specific options.
+`);
+}
+function runPythonScript(scriptPath, args) {
+  const projectRoot = resolve(__dirname, "..");
+  const fullPath = resolve(projectRoot, scriptPath);
+  const pythonArgs = [fullPath, ...args];
+  const process2 = spawn("python3", pythonArgs, {
+    stdio: "inherit",
+    cwd: projectRoot
+  });
+  process2.on("exit", (code) => {
+    process2.exit(code ?? 0);
+  });
+  process2.on("error", (err) => {
+    console.error(import_ansi_colors.default.red(`Error executing ${scriptPath}:`), err.message);
+    process2.exit(1);
+  });
+}
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.length === 0) {
+    printHelp();
+    process.exit(1);
+  }
+  const command = args[0];
+  const commandArgs = args.slice(1);
+  if (command === "--help" || command === "-h") {
+    printHelp();
+    process.exit(0);
+  }
+  const config = COMMANDS[command];
+  if (!config) {
+    console.error(import_ansi_colors.default.red(`Error: Unknown command '${command}'`));
+    printHelp();
+    process.exit(1);
+  }
+  runPythonScript(config.script, commandArgs);
+}
+main().catch((err) => {
+  console.error(import_ansi_colors.default.red("Fatal error:"), err);
+  process.exit(1);
+});

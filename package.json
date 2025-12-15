@@ -1,0 +1,46 @@
+{
+  "name": "coolledx-driver",
+  "version": "0.1.1-dev17",
+  "type": "module",
+  "description": "Driver for the CoolLEDX LED signs (signs managed by CoolLED1248 app)",
+  "homepage": "https://github.com/jcrupi/coolledx-driver",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jcrupi/coolledx-driver.git"
+  },
+  "keywords": [
+    "coolled",
+    "coolledx",
+    "led",
+    "sign",
+    "coolled1248",
+    "bluetooth",
+    "ble"
+  ],
+  "scripts": {
+    "dev": "bun run display_text.ts",
+    "cli": "bun run src/cli.ts",
+    "text": "bun run src/cli.ts text",
+    "scan": "bun run src/cli.ts scan",
+    "test": "pytest tests/ -v --cov=src/coolledx --cov-report=term-missing",
+    "test:quick": "pytest tests/ -q",
+    "lint": "ruff check src/ tests/",
+    "format": "black src/ tests/ && ruff check --fix src/ tests/",
+    "typecheck": "tsc --noEmit",
+    "build:python": "poetry build",
+    "install:deps": "poetry install && bun install"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.10.0",
+    "@types/bun": "latest"
+  },
+  "dependencies": {
+    "ansi-colors": "^4.1.3",
+    "commander": "^11.1.0"
+  },
+  "engines": {
+    "bun": ">=1.0.0",
+    "node": ">=18.0.0"
+  }
+}

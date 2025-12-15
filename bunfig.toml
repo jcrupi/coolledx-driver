@@ -1,0 +1,15 @@
+# Bun configuration file for CoolLEDX driver
+
+[install]
+# Use npm as fallback for missing packages
+fallback-npm-packages = true
+
+[build]
+# Minify output in production
+minify = true
+target = "bun"
+
+[test]
+# Testing configuration
+root = "."
+testing = true

@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""
+CoolLEDX Command Line Interface - Main entry point for all CoolLEDX operations.
+
+Usage:
+    coolledx-cli text "Hello World" --color red
+    coolledx-cli scan
+    coolledx-cli info
+    coolledx-cli animate path/to/animation.gif
+"""
+
+import sys
+import subprocess
+from pathlib import Path
+
+def main():
+    """Main CLI router."""
+    if len(sys.argv) < 2:
+        print_help()
+        sys.exit(1)
+
+    command = sys.argv[1]
+    args = sys.argv[2:]
+
+    script_dir = Path(__file__).parent
+
+    commands = {
+        "text": script_dir / "display_text.py",
+        "scan": script_dir / "utils" / "scan.py",
+        "info": script_dir / "utils" / "device_info.py",
+        "connect": script_dir / "utils" / "connect.py",
+        "analyze": script_dir / "utils" / "bt_analyzer.py",
+        "generate": script_dir / "utils" / "generate_testdata.py",
+        "tweak": script_dir / "utils" / "tweak_sign.py",
+    }
+
+    if command == "--help" or command == "-h":
+        print_help()
+        sys.exit(0)
+
+    if command not in commands:
+        print(f"Error: Unknown command '{command}'")
+        print_help()
+        sys.exit(1)
+
+    script = commands[command]
+    if not script.exists():
+        print(f"Error: Script not found: {script}")
+        sys.exit(1)
+
+    # Run the script with remaining arguments
+    result = subprocess.run([sys.executable, str(script)] + args)
+    sys.exit(result.returncode)
+
+def print_help():
+    """Print help message."""
+    print("""
+CoolLEDX Command Line Interface
+
+Usage:
+    coolledx-cli <command> [options]
+
+Commands:
+    text        Display text on the CoolLEDX device
+    scan        Scan for nearby CoolLEDX devices
+    info        Get information about connected device
+    connect     Connect to a CoolLEDX device
+    analyze     Analyze Bluetooth traffic
+    generate    Generate test data for development
+    tweak       Tweak sign settings
+
+Examples:
+    coolledx-cli text "Hello World" --color red
+    coolledx-cli scan
+    coolledx-cli info --address AA:BB:CC:DD:EE:FF
+    coolledx-cli text "Scroll" --pattern left --speed 128
+
+Use 'coolledx-cli <command> --help' for command-specific options.
+    """)
+
+if __name__ == "__main__":
+    main()
