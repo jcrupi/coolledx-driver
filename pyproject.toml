@@ -41,7 +41,7 @@ pythonVersion = "3.11"
 [tool.poetry.dependencies]
 # Python held to < 3.14 for bleak purposes
 python = ">=3.11,<4.0"
-bleak = "^1.1.1"
+bleak = "^2.0.0"
 Pillow = "^11.3.0"
 # This is just here so that you can run the utilities out of the Docker image ...
 pyshark = "^0.6.0"
