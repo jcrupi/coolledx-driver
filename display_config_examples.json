@@ -1,0 +1,145 @@
+{
+  "examples": {
+    "simple_hello": {
+      "text": "Hello",
+      "color": "white",
+      "background_color": "black",
+      "pattern": "static"
+    },
+    "red_alert": {
+      "text": "ALERT!",
+      "color": "red",
+      "background_color": "black",
+      "pattern": "snowflake",
+      "brightness": 255
+    },
+    "scrolling_news": {
+      "text": "Breaking News Update",
+      "color": "#FFFF00",
+      "background_color": "#000000",
+      "pattern": "left",
+      "speed": 100,
+      "font_height": 14,
+      "brightness": 200
+    },
+    "slow_message": {
+      "text": "Important Notice",
+      "color": "blue",
+      "background_color": "black",
+      "pattern": "right",
+      "speed": 200,
+      "font": "arial",
+      "font_height": 13
+    },
+    "welcome_message": {
+      "text": "Welcome!",
+      "color": "green",
+      "background_color": "black",
+      "pattern": "static",
+      "brightness": 200,
+      "font_height": 16
+    },
+    "status_online": {
+      "text": "ONLINE",
+      "color": "#00FF00",
+      "background_color": "#000000",
+      "pattern": "static",
+      "brightness": 255
+    },
+    "status_offline": {
+      "text": "OFFLINE",
+      "color": "#FF0000",
+      "background_color": "#000000",
+      "pattern": "static",
+      "brightness": 100
+    },
+    "dim_night_mode": {
+      "text": "Night Mode",
+      "color": "blue",
+      "background_color": "black",
+      "pattern": "static",
+      "brightness": 30,
+      "font_height": 13
+    },
+    "fast_animation": {
+      "text": "FAST!",
+      "color": "#FF00FF",
+      "background_color": "#000000",
+      "pattern": "left",
+      "speed": 50,
+      "brightness": 255
+    },
+    "emergency": {
+      "text": "EMERGENCY!",
+      "color": "#FF0000",
+      "background_color": "#000000",
+      "pattern": "snowflake",
+      "speed": 100,
+      "brightness": 255,
+      "font_height": 16
+    }
+  },
+  "command_line_equivalents": {
+    "simple_hello": "python display_text.py 'Hello'",
+    "red_alert": "python display_text.py 'ALERT!' --color red --pattern snowflake --brightness 255",
+    "scrolling_news": "python display_text.py 'Breaking News Update' --color '#FFFF00' --pattern left --speed 100 --font-height 14 --brightness 200",
+    "slow_message": "python display_text.py 'Important Notice' --color blue --pattern right --speed 200 --font arial",
+    "welcome_message": "python display_text.py 'Welcome!' --color green --brightness 200 --font-height 16",
+    "status_online": "python display_text.py 'ONLINE' --color '#00FF00' --brightness 255",
+    "status_offline": "python display_text.py 'OFFLINE' --color '#FF0000' --brightness 100",
+    "dim_night_mode": "python display_text.py 'Night Mode' --color blue --brightness 30",
+    "fast_animation": "python display_text.py 'FAST!' --color '#FF00FF' --pattern left --speed 50 --brightness 255",
+    "emergency": "python display_text.py 'EMERGENCY!' --color '#FF0000' --pattern snowflake --speed 100 --brightness 255 --font-height 16"
+  },
+  "color_palette": {
+    "css_names": [
+      "red", "darkred", "crimson", "lightcoral", "salmon",
+      "green", "darkgreen", "limegreen", "lime", "seagreen",
+      "blue", "darkblue", "royalblue", "lightblue", "skyblue",
+      "yellow", "gold", "khaki", "lemonchiffon",
+      "purple", "magenta", "indigo", "violet",
+      "white", "whitesmoke", "gray", "lightgray", "darkgray",
+      "black", "orange", "pink", "brown"
+    ],
+    "hex_colors": {
+      "red": "#FF0000",
+      "green": "#00FF00",
+      "blue": "#0000FF",
+      "yellow": "#FFFF00",
+      "cyan": "#00FFFF",
+      "magenta": "#FF00FF",
+      "white": "#FFFFFF",
+      "black": "#000000",
+      "gray": "#808080",
+      "orange": "#FFA500",
+      "purple": "#800080",
+      "pink": "#FFC0CB",
+      "brown": "#A52A2A"
+    }
+  },
+  "patterns": {
+    "static": "Display without movement (default)",
+    "left": "Scroll from right to left",
+    "right": "Scroll from left to right",
+    "up": "Scroll from bottom to top",
+    "down": "Scroll from top to bottom",
+    "snowflake": "Snowflake animation effect",
+    "picture": "Picture/image mode",
+    "laser": "Laser animation effect"
+  },
+  "speed_presets": {
+    "very_slow": 200,
+    "slow": 150,
+    "normal": 128,
+    "fast": 100,
+    "very_fast": 50
+  },
+  "brightness_presets": {
+    "off": 0,
+    "dim": 50,
+    "low": 100,
+    "medium": 150,
+    "normal": 200,
+    "bright": 255
+  }
+}

@@ -273,6 +273,11 @@ class Initialize(Command):
         """Get the initialization command data."""
         return [bytearray.fromhex(f"{self.hardware.cmdbyte_initialize():02x} 01")]
 
+    @staticmethod
+    def expect_notify() -> bool:
+        """Initialize doesn't expect a notification response."""
+        return False
+
 
 class SetSpeed(Command):
     """Command to set the speed of the scroller."""
@@ -566,7 +571,9 @@ class SetText(Command):
     @staticmethod
     def expect_notify() -> bool:
         """Check if we should expect a notification from the device."""
-        return True
+        # Don't wait for notification on macOS - causes timeout issues
+        # The device will still display the text
+        return False
 
 
 class SetImage(Command):

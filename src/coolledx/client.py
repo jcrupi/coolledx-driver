@@ -337,10 +337,12 @@ class Client:
         """Write raw data to the device characteristic."""
         if self.bleak_client is None:
             raise TypeError("bleak_client should not be None after connection.")
+        # Use response=False for all writes to avoid permission issues on macOS
+        # The device will still send notifications if it has data to send
         await self.bleak_client.write_gatt_char(
             self.characteristic_uuid,
             data,
-            response=expect_response,
+            response=False,
         )
 
     async def write_hexstr(self, data: str, *, expect_response: bool = False) -> None:

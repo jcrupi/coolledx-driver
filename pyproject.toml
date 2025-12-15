@@ -1,5 +1,5 @@
 [tool.poetry]
-name = "CoolLEDX Driver"
+name = "coolledx-driver"
 version = "0.1.1-dev17"
 description = "Driver for the CoolLEDX LED signs (signs managed by CoolLED1248 app)"
 authors = ["UpDryTwist <tathamg@gmail.com>"]
@@ -60,6 +60,10 @@ pyright = "^1.1.390"
 pytest-cov = "^7.0.0"
 bump-my-version = "^1.2.2"
 copier = "^9.5.0"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
 
 [build-system]
 requires = ["poetry-core"]
