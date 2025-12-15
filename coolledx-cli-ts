@@ -306,16 +306,16 @@ function runPythonScript(scriptPath, args) {
   const projectRoot = resolve(__dirname, "..");
   const fullPath = resolve(projectRoot, scriptPath);
   const pythonArgs = [fullPath, ...args];
-  const process2 = spawn("python3", pythonArgs, {
+  const childProcess = spawn("python3", pythonArgs, {
     stdio: "inherit",
     cwd: projectRoot
   });
-  process2.on("exit", (code) => {
-    process2.exit(code ?? 0);
+  childProcess.on("exit", (code) => {
+    globalThis.process.exit(code ?? 0);
   });
-  process2.on("error", (err) => {
+  childProcess.on("error", (err) => {
     console.error(import_ansi_colors.default.red(`Error executing ${scriptPath}:`), err.message);
-    process2.exit(1);
+    globalThis.process.exit(1);
   });
 }
 async function main() {

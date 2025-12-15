@@ -67,18 +67,18 @@ function runPythonScript(scriptPath: string, args: string[]): void {
 
   const pythonArgs = [fullPath, ...args];
 
-  const process = spawn("python3", pythonArgs, {
+  const childProcess = spawn("python3", pythonArgs, {
     stdio: "inherit",
     cwd: projectRoot,
   });
 
-  process.on("exit", (code) => {
-    process.exit(code ?? 0);
+  childProcess.on("exit", (code) => {
+    globalThis.process.exit(code ?? 0);
   });
 
-  process.on("error", (err) => {
+  childProcess.on("error", (err) => {
     console.error(colors.red(`Error executing ${scriptPath}:`), err.message);
-    process.exit(1);
+    globalThis.process.exit(1);
   });
 }
 
